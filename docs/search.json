@@ -6541,8 +6541,8 @@
     "objectID": "slides/point_mapping.html#for-today",
     "href": "slides/point_mapping.html#for-today",
     "title": "Point Mapping in R",
-    "section": "",
-    "text": "Projections\nCoordinate Reference Systems\nPoint Mapping in Leaflet\nPalettes for Points\nExercise"
+    "section": "For Today",
+    "text": "For Today\n\nProjections\nCoordinate Reference Systems\nPoint Mapping in Leaflet\nPalettes for Points\nExercise"
   },
   {
     "objectID": "slides/point_mapping.html#why-analyze-spatial-data",
@@ -6577,7 +6577,7 @@
     "href": "slides/point_mapping.html#projections",
     "title": "Point Mapping in R",
     "section": "Projections",
-    "text": "Projections\n\nMeans by which we convert curved surface of the globe to 2D rectangle\nNecessarily distorts the surface (e.g. area, distance)\nMany projections exist, serving different purposes\n\n\n\n\n\n\nStrebe, Cylindrical Equal Area Projection\n\n\n\n\nStrebe, Sinusoidal projection\n\n\n\n\n\n\n\n\nStrebe, Goode’s homolosine projection\n\n\n\n\nStrebe, Mercator projection"
+    "text": "Projections\n\nMeans by which we convert curved surface of the globe to 2D rectangle\nNecessarily distorts the surface (e.g. area, distance)\nMany projections exist, serving different purposes"
   },
   {
     "objectID": "slides/point_mapping.html#orange-peel-example",
@@ -6654,7 +6654,7 @@
     "href": "exercises/point_mapping.html",
     "title": "Point Mapping",
     "section": "",
-    "text": "Question\n\nConvert nbi_ma to an sf object. The CRS is 4326.\n\n\n# Code Here\n\n\n\nQuestion\n\nInitiate a basemap of MA and add “CartoDB.Positron” provider tiles. You can use coordinates: 42.4072 (lat) -71.3824 (long) and set the zoom to 7.\n\n\n#Code here\n\n\n\n\n\n\n\n\n\nQuestion\n\nAdd Circle Markers of bridges to the map.\n\n\n# Code Here\n\n\n\n\n\n\n\n\n\nQuestion\n\nAdjust the radius, stroke, and fillOpacity.\n\n\n# Code Here\n\n\n\n\n\n\n\n\n\nQuestion\n\nSet the fillColor to ADT_029, and swap out the different palettes. I’ve given you code to add a legend. Be sure to update the palette in the legend when swapping out palettes. Which palette do you think is most appropriate?\n\n\npal_numeric &lt;- colorNumeric(palette = \"YlOrRd\", \n                    domain = nbi_ma$ADT_029)\n  \npal_bin &lt;- colorBin(palette = \"YlOrRd\", \n                    domain = nbi_ma$ADT_029, \n                    bins = 4)\n\npal_quant &lt;- colorQuantile(palette = \"YlOrRd\", \n                    domain = nbi_ma$ADT_029, \n                    n = 4)\n\n\n# Code Here\n\n# addLegend(data = nbi_ma,\n#             title = \"Annual Daily Traffic of Bridges, 2024\", \n#             pal = pal_numeric, \n#             values = ~ADT_029)\n\n\n\n\n\n\n\n\n\nQuestion\n\nSet the fillColor to STRUCTURAL_EVAL_067, and swap out the different palettes. I’ve given you code to add a legend. Be sure to update the palette in the legend when swapping out palettes. Note how I reversed the scale. Which palette do you think is most appropriate?\n\n\npal_numeric &lt;- colorNumeric(palette = \"YlOrRd\", \n                    domain = nbi_ma$STRUCTURAL_EVAL_067,\n                    reverse = TRUE)\n  \npal_bin &lt;- colorBin(palette = \"YlOrRd\", \n                    domain = nbi_ma$STRUCTURAL_EVAL_067, \n                    bins = 4,\n                    reverse = TRUE)\n\npal_quant &lt;- colorQuantile(palette = \"YlOrRd\", \n                    domain = nbi_ma$STRUCTURAL_EVAL_067, \n                    n = 4,\n                    reverse = TRUE)\n\n\n# Code Here\n\n# addLegend(data = nbi_ma,\n#             title = \"Structural Evaluation of Bridges, 2024\", \n#             pal = pal_numeric, \n#             values = ~STRUCTURAL_EVAL_067)"
+    "text": "Question\n\nConvert nbi_ma to an sf object. The CRS is 4326.\n\n\n# Code Here\n\n\n\nQuestion\n\nInitiate a basemap of MA and add “OpenStreetMap” provider tiles. You can use coordinates: 42.4072 (lat) -71.3824 (long) and set the zoom to 7.\n\n\n#Code here\n\n\n\n\n\n\n\n\n\nQuestion\n\nAdd Circle Markers of bridges to the map.\n\n\n# Code Here\n\n\n\n\n\n\n\n\n\nQuestion\n\nAdjust the radius, stroke, and fillOpacity.\n\n\n# Code Here\n\n\n\n\n\n\n\n\n\nQuestion\n\nSet the fillColor to ADT_029, and swap out the different palettes. I’ve given you code to add a legend. Be sure to update the palette in the legend when swapping out palettes. Which palette do you think is most appropriate?\n\n\npal_numeric &lt;- colorNumeric(palette = \"YlOrRd\", \n                    domain = nbi_ma$ADT_029)\n  \npal_bin &lt;- colorBin(palette = \"YlOrRd\", \n                    domain = nbi_ma$ADT_029, \n                    bins = 4)\n\npal_quant &lt;- colorQuantile(palette = \"YlOrRd\", \n                    domain = nbi_ma$ADT_029, \n                    n = 4)\n\n\n# Code Here\n\n# addLegend(data = nbi_ma,\n#             title = \"Annual Daily Traffic of Bridges, 2024\", \n#             pal = pal_numeric, \n#             values = ~ADT_029)\n\n\n\n\n\n\n\n\n\nQuestion\n\nSet the fillColor to STRUCTURAL_EVAL_067, and swap out the different palettes. I’ve given you code to add a legend. Be sure to update the palette in the legend when swapping out palettes. Note how I reversed the scale. Which palette do you think is most appropriate?\n\n\npal_numeric &lt;- colorNumeric(palette = \"YlOrRd\", \n                    domain = nbi_ma$STRUCTURAL_EVAL_067,\n                    reverse = TRUE)\n  \npal_bin &lt;- colorBin(palette = \"YlOrRd\", \n                    domain = nbi_ma$STRUCTURAL_EVAL_067, \n                    bins = 4,\n                    reverse = TRUE)\n\npal_quant &lt;- colorQuantile(palette = \"YlOrRd\", \n                    domain = nbi_ma$STRUCTURAL_EVAL_067, \n                    n = 4,\n                    reverse = TRUE)\n\n\n# Code Here\n\n# addLegend(data = nbi_ma,\n#             title = \"Structural Evaluation of Bridges, 2024\", \n#             pal = pal_numeric, \n#             values = ~STRUCTURAL_EVAL_067)"
   },
   {
     "objectID": "slides/point_mapping.html",
@@ -7249,28 +7249,28 @@
     "href": "schedule.html#november-16-2026",
     "title": "Schedule",
     "section": "November 16, 2026",
-    "text": "November 16, 2026\n\nMap Projections and Spatial Thinking\n\nDue TodayFurther Resources\n\n\n 17. Working with geospatial data (17.1-17.3) , Baumer, Benjamin S., Daniel T. Kaplan, and Nicholas J. Horton (2021). Modern Data Science with R. 2nd. CRC Press. (Visited on Jan. 14, 2022). Read in Perusall"
+    "text": "November 16, 2026\n\nMap Projections and Spatial Thinking\n\nDue TodayFurther Resources\n\n\n 17. Working with geospatial data (17.1-17.3) , Baumer, Benjamin S., Daniel T. Kaplan, and Nicholas J. Horton (2021). Modern Data Science with R. 2nd. CRC Press. (Visited on Jan. 14, 2022). Read in Perusall\n\n\n Course slides are here\n Exericse Instructionshere\n Exercise Templatehere\n Leaflet Guide"
   },
   {
     "objectID": "schedule.html#november-18-2026",
     "href": "schedule.html#november-18-2026",
     "title": "Schedule",
     "section": "November 18, 2026",
-    "text": "November 18, 2026\n\nIntroduction to Leaflet\n\nDue TodayFurther Resources\n\n\n Project 2 Due\n Lab 8 Due\n\n\n Course slides are here\n Exericse Instructionshere\n Exercise Templatehere\n Leaflet Guide"
+    "text": "November 18, 2026\n\nIntroduction to Leaflet\n\nDue TodayFurther Resources\n\n\n Project 2 Due\n Project 3 Assigned\n Lab 8 Due\n\n\n MP3 Template\n Leaflet Guide"
   },
   {
     "objectID": "schedule.html#november-20-2026",
     "href": "schedule.html#november-20-2026",
     "title": "Schedule",
     "section": "November 20, 2026",
-    "text": "November 20, 2026\n\nLab: Mapping Point Data in Leaflet\n\nDue TodayFurther Resources\n\n\n\n\n\n MP3 Template Your team name should be a string with your team members’ last names.\n Leaflet Guide\n Lab 9 Instructions"
+    "text": "November 20, 2026\n\nLab: Mapping Point Data in Leaflet\n\nDue TodayFurther Resources\n\n\n\n\n\n Leaflet Guide\n Lab 9 Instructions"
   },
   {
     "objectID": "schedule.html#november-23-2026",
     "href": "schedule.html#november-23-2026",
     "title": "Schedule",
     "section": "November 23, 2026",
-    "text": "November 23, 2026\n\nPolygon Mapping in Leaflet\n\nDue TodayFurther Resources\n\n\n 17. Working with geospatial data (17.4-17.8) , Baumer, Benjamin S., Daniel T. Kaplan, and Nicholas J. Horton (2021). Modern Data Science with R. 2nd. CRC Press. (Visited on Jan. 14, 2022). Read in Perusall\n Project 3 Assigned\n\n\n Course slides are here\n Leaflet Guide"
+    "text": "November 23, 2026\n\nPolygon Mapping in Leaflet\n\nDue TodayFurther Resources\n\n\n 17. Working with geospatial data (17.4-17.8) , Baumer, Benjamin S., Daniel T. Kaplan, and Nicholas J. Horton (2021). Modern Data Science with R. 2nd. CRC Press. (Visited on Jan. 14, 2022). Read in Perusall\n\n\n Course slides are here"
   },
   {
     "objectID": "schedule.html#november-25-2026",
@@ -7305,28 +7305,28 @@
     "href": "schedule.html#december-04-2026",
     "title": "Schedule",
     "section": "December 04, 2026",
-    "text": "December 04, 2026\n\nReview\n\nDue TodayFurther Resources\n\n\n\n\n\n Final Review here"
+    "text": "December 04, 2026\n\nWork on Group Projects in Class\n\nDue TodayFurther Resources\n\n\n\n\n\n Final Review here"
   },
   {
     "objectID": "schedule.html#december-07-2026",
     "href": "schedule.html#december-07-2026",
     "title": "Schedule",
     "section": "December 07, 2026",
-    "text": "December 07, 2026\n\nWork on Group Projects in Class\n\nDue TodayFurther Resources"
+    "text": "December 07, 2026\n\nWorking with APIs\n\nDue TodayFurther Resources"
   },
   {
     "objectID": "schedule.html#december-09-2026",
     "href": "schedule.html#december-09-2026",
     "title": "Schedule",
     "section": "December 09, 2026",
-    "text": "December 09, 2026\n\nWorking with APIs\n\nDue TodayFurther Resources\n\n\n Lab 10 Due\n\n\n Course slides are here"
+    "text": "December 09, 2026\n\nLab: Working with APIs\n\nDue TodayFurther Resources\n\n\n Lab 10 Due\n\n\n Course slides are here"
   },
   {
     "objectID": "schedule.html#december-11-2026",
     "href": "schedule.html#december-11-2026",
     "title": "Schedule",
     "section": "December 11, 2026",
-    "text": "December 11, 2026\n\nLab: Working with APIs\n\nDue TodayFurther Resources\n\n\n Project 3 Due"
+    "text": "December 11, 2026\n\nReview\n\nDue TodayFurther Resources\n\n\n Project 3 Due"
   },
   {
     "objectID": "schedule.html#december-14-2026",

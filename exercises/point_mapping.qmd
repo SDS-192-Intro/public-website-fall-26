@@ -63,7 +63,7 @@ nbi_ma <- nbi_ma  |>
 ###### Question
 
 ::: question
-Initiate a basemap of MA and add "CartoDB.Positron" provider tiles. You can use coordinates: 42.4072 (lat) -71.3824 (long) and set the zoom to 7.
+Initiate a basemap of MA and add "OpenStreetMap" provider tiles. You can use coordinates: 42.4072 (lat) -71.3824 (long) and set the zoom to 7.
 :::
 
 ```{r}
@@ -76,14 +76,13 @@ Initiate a basemap of MA and add "CartoDB.Positron" provider tiles. You can use 
 
 leaflet() |>
   setView(lat = 42.4072, lng = -71.3824, zoom = 7) |>
-  addProviderTiles("CartoDB.Positron") 
+  addProviderTiles("OpenStreetMap") 
 ```
-
 
 ###### Question
 
 ::: question
-Add Circle Markers of bridges to the map. 
+Add Circle Markers of bridges to the map.
 :::
 
 ```{r}
@@ -96,14 +95,14 @@ Add Circle Markers of bridges to the map.
 
 leaflet() |>
   setView(lat = 42.4072, lng = -71.3824, zoom = 7) |>
-  addProviderTiles("CartoDB.Positron") |>
+  addProviderTiles("OpenStreetMap") |>
   addCircleMarkers(data = nbi_ma)
 ```
 
 ###### Question
 
 ::: question
-Adjust the `radius`, `stroke`, and `fillOpacity`.  
+Adjust the `radius`, `stroke`, and `fillOpacity`.
 :::
 
 ```{r}
@@ -116,7 +115,7 @@ Adjust the `radius`, `stroke`, and `fillOpacity`.
 
 leaflet() |>
   setView(lat = 42.4072, lng = -71.3824, zoom = 7) |>
-  addProviderTiles("CartoDB.Positron") |>
+  addProviderTiles("OpenStreetMap") |>
   addCircleMarkers(data = nbi_ma,
                    radius = 2,
                    fillOpacity = 0.8,
@@ -158,7 +157,7 @@ pal_quant <- colorQuantile(palette = "YlOrRd",
 
 leaflet() |>
   setView(lat = 42.4072, lng = -71.3824, zoom = 7) |>
-  addProviderTiles("CartoDB.Positron") |>
+  addProviderTiles("OpenStreetMap") |>
   addCircleMarkers(data = nbi_ma,
                    radius = 2,
                    fillOpacity = 0.8,
@@ -208,7 +207,7 @@ pal_quant <- colorQuantile(palette = "YlOrRd",
 
 leaflet() |>
   setView(lat = 42.4072, lng = -71.3824, zoom = 7) |>
-  addProviderTiles("CartoDB.Positron") |>
+  addProviderTiles("OpenStreetMap") |>
   addCircleMarkers(data = nbi_ma,
                    radius = 2,
                    fillOpacity = 0.8,
@@ -219,4 +218,3 @@ leaflet() |>
             pal = pal_numeric, 
             values = ~STRUCTURAL_EVAL_067)
 ```
-
