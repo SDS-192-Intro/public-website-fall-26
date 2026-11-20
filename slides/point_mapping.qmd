@@ -277,7 +277,7 @@ nyc_311_xy <- nyc_311_xy |>
 ```{r}
 leaflet(width = "100%") |>
   setView(lat = 40.7, lng = -74.0, zoom = 10) |> 
-  addProviderTiles("CartoDB.Positron") |>
+  addProviderTiles("OpenStreetMap") |>
   addCircleMarkers(data = nyc_311_xy)
 ```
 
@@ -324,7 +324,7 @@ nyc_311_xy <- nyc_311_xy |>
 
 leaflet(width = "100%") |>
   setView(lat = 40.7, lng = -74.0, zoom = 10) |> 
-  addProviderTiles("CartoDB.Positron") |>
+  addProviderTiles("OpenStreetMap") |>
   addCircleMarkers(data = nyc_311_xy)
 ```
 
@@ -349,7 +349,7 @@ nyc_311_litter <- read_csv("https://data.cityofnewyork.us/resource/erm2-nwe9.csv
 ```{r}
 leaflet(width = "100%") |>
   setView(lat = 40.7, lng = -74.0, zoom = 10) |> 
-  addProviderTiles("CartoDB.Positron") |>
+  addProviderTiles("OpenStreetMap") |>
   addCircleMarkers(data = nyc_311_rodent,
                    fillColor = "red",
                    stroke = FALSE) |>

@@ -3847,7 +3847,7 @@
     "href": "labs/lab9.html#initialize-your-map",
     "title": "Lab 9: Mapping with Leaflet",
     "section": "Initialize your Map",
-    "text": "Initialize your Map\nThere are three steps to initializing a map in leaflet:\n\nCall the leaflet() function to create a map widget.\nCall the setView(lat = 0.00, lng = 0.00, zoom = 0). This function determines where the map will initially focus. We provide a set of coordinates that will be the map’s center point when we load it, and a number (from 1 to 16) to indicate the level at which to zoom in on the map.\n\nCall addProviderTiles() to load up provider tiles that constitute a base map. A number of different map providers have provider tiles that we can reference here. A few examples of the arguments we can supply to this function include include:\n\n\nproviders$OpenStreetMap\nproviders$Stamen.Toner\nproviders$CartoDB.Positron\nproviders$Esri.NatGeoWorldMap\n\nRun the code below to initialize a map.\n\nmap1 &lt;- leaflet(width = \"100%\") %&gt;%\n  setView(lat = 0.00, lng = 0.00, zoom = 0) %&gt;%\n  addProviderTiles(providers$Stamen.Toner)\n\nmap1\n\n\nQuestion\n\nAdjust the code below to center the map on Louisiana. You’ll need to look up the coordinates for LA, keeping in mind that South and West coordinates will be negative. Adjust the zoom to keep the whole state in view (setting the zoom level between 1 and 16). When you are happy with the View, switch out the provider tiles to a base map that won’t distract from the data points we will layer on top of this map. Keep in mind our discussions regarding Visualization Aesthetics here.\n\n\nla_map &lt;- leaflet(width = \"100%\") %&gt;%\n  setView(lat = 0.00, lng = 0.00, zoom = 0) %&gt;%\n  addProviderTiles(providers$Stamen.Toner)\n\n# Uncomment below to view the map!\n# la_map"
+    "text": "Initialize your Map\nThere are three steps to initializing a map in leaflet:\n\nCall the leaflet() function to create a map widget.\nCall the setView(lat = 0.00, lng = 0.00, zoom = 0). This function determines where the map will initially focus. We provide a set of coordinates that will be the map’s center point when we load it, and a number (from 1 to 16) to indicate the level at which to zoom in on the map.\n\nCall addProviderTiles() to load up provider tiles that constitute a base map. A number of different map providers have provider tiles that we can reference here. A few examples of the arguments we can supply to this function include include:\n\n\nproviders$OpenStreetMap\nproviders$Stamen.Toner\nproviders$OpenStreetMap\nproviders$Esri.NatGeoWorldMap\n\nRun the code below to initialize a map.\n\nmap1 &lt;- leaflet(width = \"100%\") %&gt;%\n  setView(lat = 0.00, lng = 0.00, zoom = 0) %&gt;%\n  addProviderTiles(providers$Stamen.Toner)\n\nmap1\n\n\nQuestion\n\nAdjust the code below to center the map on Louisiana. You’ll need to look up the coordinates for LA, keeping in mind that South and West coordinates will be negative. Adjust the zoom to keep the whole state in view (setting the zoom level between 1 and 16). When you are happy with the View, switch out the provider tiles to a base map that won’t distract from the data points we will layer on top of this map. Keep in mind our discussions regarding Visualization Aesthetics here.\n\n\nla_map &lt;- leaflet(width = \"100%\") %&gt;%\n  setView(lat = 0.00, lng = 0.00, zoom = 0) %&gt;%\n  addProviderTiles(providers$Stamen.Toner)\n\n# Uncomment below to view the map!\n# la_map"
   },
   {
     "objectID": "labs/lab9.html#set-geometry-and-transform-data-crs",
@@ -6619,7 +6619,7 @@
     "href": "slides/point_mapping.html#adding-markers",
     "title": "Point Mapping in R",
     "section": "Adding Markers",
-    "text": "Adding Markers\n\naddCircleMarkers()\naddMarkers()\naddPolygons\n\n\nleaflet(width = \"100%\") |&gt;\n  setView(lat = 40.7, lng = -74.0, zoom = 10) |&gt; \n  addProviderTiles(\"CartoDB.Positron\") |&gt;\n  addCircleMarkers(data = nyc_311_xy)"
+    "text": "Adding Markers\n\naddCircleMarkers()\naddMarkers()\naddPolygons\n\n\nleaflet(width = \"100%\") |&gt;\n  setView(lat = 40.7, lng = -74.0, zoom = 10) |&gt; \n  addProviderTiles(\"OpenStreetMap\") |&gt;\n  addCircleMarkers(data = nyc_311_xy)"
   },
   {
     "objectID": "slides/point_mapping.html#transforming-crs",
@@ -6633,14 +6633,14 @@
     "href": "slides/point_mapping.html#leaflet-cont.",
     "title": "Point Mapping in R",
     "section": "Leaflet, cont.",
-    "text": "Leaflet, cont.\n\nnyc_311_xy &lt;- nyc_311_xy |&gt;\n  st_transform(4326)\n\nleaflet(width = \"100%\") |&gt;\n  setView(lat = 40.7, lng = -74.0, zoom = 10) |&gt; \n  addProviderTiles(\"CartoDB.Positron\") |&gt;\n  addCircleMarkers(data = nyc_311_xy)"
+    "text": "Leaflet, cont.\n\nnyc_311_xy &lt;- nyc_311_xy |&gt;\n  st_transform(4326)\n\nleaflet(width = \"100%\") |&gt;\n  setView(lat = 40.7, lng = -74.0, zoom = 10) |&gt; \n  addProviderTiles(\"OpenStreetMap\") |&gt;\n  addCircleMarkers(data = nyc_311_xy)"
   },
   {
     "objectID": "slides/point_mapping.html#layers",
     "href": "slides/point_mapping.html#layers",
     "title": "Point Mapping in R",
     "section": "Layers",
-    "text": "Layers\n\nNYC Rodent and Litter Complaints on October 31, 2025\n\n\nleaflet(width = \"100%\") |&gt;\n  setView(lat = 40.7, lng = -74.0, zoom = 10) |&gt; \n  addProviderTiles(\"CartoDB.Positron\") |&gt;\n  addCircleMarkers(data = nyc_311_rodent,\n                   fillColor = \"red\",\n                   stroke = FALSE) |&gt;\n  addCircleMarkers(data = nyc_311_litter,\n                   fillColor = \"blue\",\n                   stroke = FALSE)"
+    "text": "Layers\n\nNYC Rodent and Litter Complaints on October 31, 2025\n\n\nleaflet(width = \"100%\") |&gt;\n  setView(lat = 40.7, lng = -74.0, zoom = 10) |&gt; \n  addProviderTiles(\"OpenStreetMap\") |&gt;\n  addCircleMarkers(data = nyc_311_rodent,\n                   fillColor = \"red\",\n                   stroke = FALSE) |&gt;\n  addCircleMarkers(data = nyc_311_litter,\n                   fillColor = \"blue\",\n                   stroke = FALSE)"
   },
   {
     "objectID": "slides/point_mapping.html#creating-palettes-for-points",

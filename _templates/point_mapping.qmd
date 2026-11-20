@@ -50,19 +50,19 @@ Convert `nbi_ma` to an `sf` object. The CRS is 4326.
 # Code Here
 ```
 ###### Question 2
-Initiate a basemap of MA and add "CartoDB.Positron" provider tiles. You can use coordinates: 42.4072 (lat) -71.3824 (long) and set the zoom to 7.
+Initiate a basemap of MA and add "OpenStreetMap" provider tiles. You can use coordinates: 42.4072 (lat) -71.3824 (long) and set the zoom to 7.
 
 ```{r unnamed-chunk-4}
 #Code here
 ```
 ###### Question 3
-Add Circle Markers of bridges to the map. 
+Add Circle Markers of bridges to the map.
 
 ```{r unnamed-chunk-6}
 # Code Here
 ```
 ###### Question 4
-Adjust the `radius`, `stroke`, and `fillOpacity`.  
+Adjust the `radius`, `stroke`, and `fillOpacity`.
 
 ```{r unnamed-chunk-8}
 # Code Here
