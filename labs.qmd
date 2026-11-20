@@ -74,7 +74,7 @@ In this lab, we will program some custom `R` functions that allow us to analyze 
 In this lab, we will build a map that visualizes the extent of toxic emissions in Louisiana's Cancer Alley, using Toxic Release Inventory data. In doing so, we will gain practice in producing point maps in Leaflet. 
 
 -   [Lab 9 Instructions](labs/lab9.html)
--   [Template](https://github.com/SDS-192-Intro/public-website-fall-25/blob/main/_templates/lab9.qmd)
+-   [Template](https://github.com/SDS-192-Intro/public-website-fall-26/blob/main/_templates/lab9.qmd)
 
 ### Lab 10: Polygon Mapping with Leaflet
 
