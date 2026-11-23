@@ -6668,7 +6668,7 @@
     "href": "slides/polygon_mapping.html#for-today",
     "title": "Polygon Mapping in R",
     "section": "For Today",
-    "text": "For Today\n\nMapping Geographic Boundaries\nImporting and Mapping Shapefiles\nChloropleth Maps\nProject 3 Assigned"
+    "text": "For Today\n\nMapping Geographic Boundaries\nImporting and Mapping Shapefiles\nChloropleth Maps"
   },
   {
     "objectID": "slides/polygon_mapping.html#mapping-polygons",
@@ -6731,7 +6731,7 @@
     "href": "slides/polygon_mapping.html#importing-shapefiles",
     "title": "Polygon Mapping in R",
     "section": "Importing Shapefiles",
-    "text": "Importing Shapefiles\n\nFunction st_read() from sf package used to read in shapefiles\n\n\n\n\n\n\nlibrary(sf)\nnyc_cd &lt;- st_read(\"../data/nycd_25b/nycd.shp\")\n\nReading layer `nycd' from data source \n  `/Users/lnpoirier/Documents/Smith/Courses/IntroDataScience/public-website-fall-25/data/nycd_25b/nycd.shp' \n  using driver `ESRI Shapefile'\nSimple feature collection with 71 features and 3 fields\nGeometry type: MULTIPOLYGON\nDimension:     XY\nBounding box:  xmin: 913175.1 ymin: 120128.4 xmax: 1067383 ymax: 272844.3\nProjected CRS: NAD83 / New York Long Island (ftUS)"
+    "text": "Importing Shapefiles\n\nFunction st_read() from sf package used to read in shapefiles\n\n\n\n\n\n\nlibrary(sf)\nnyc_cd &lt;- st_read(\"../data/nycd_25b/nycd.shp\")\n\nReading layer `nycd' from data source \n  `/Users/lnpoirier/Documents/Smith/Courses/IntroDataScience/public-website-fall-26/data/nycd_25b/nycd.shp' \n  using driver `ESRI Shapefile'\nSimple feature collection with 71 features and 3 fields\nGeometry type: MULTIPOLYGON\nDimension:     XY\nBounding box:  xmin: 913175.1 ymin: 120128.4 xmax: 1067383 ymax: 272844.3\nProjected CRS: NAD83 / New York Long Island (ftUS)"
   },
   {
     "objectID": "slides/polygon_mapping.html#importing-shapefiles-1",
@@ -6892,28 +6892,28 @@
     "href": "slides/polygon_mapping.html#nyc-commmunity-district-chloropleth-numeric-1",
     "title": "Polygon Mapping in R",
     "section": "NYC Commmunity District Chloropleth: Numeric",
-    "text": "NYC Commmunity District Chloropleth: Numeric\n\nlibrary(RColorBrewer)\npal_num &lt;- colorNumeric(palette = \"YlOrRd\", \n                        domain = nyc_cd$population_2010)\n\nleaflet(width = \"100%\") |&gt;\n  setView(lat = 40.7, lng = -74.0, zoom = 10) |&gt; \n  addProviderTiles(\"CartoDB.Positron\") |&gt;\n  addPolygons(data = nyc_cd,\n              fillColor = ~pal_num(population_2010), \n              stroke = FALSE,\n              fillOpacity = 0.5) |&gt;\n  addLegend(data = nyc_cd, \n            values = ~population_2010,\n            pal = pal_num,\n            title = \"Population\")"
+    "text": "NYC Commmunity District Chloropleth: Numeric\n\nlibrary(RColorBrewer)\npal_num &lt;- colorNumeric(palette = \"YlOrRd\", \n                        domain = nyc_cd$population_2010)\n\nleaflet(width = \"100%\") |&gt;\n  setView(lat = 40.7, lng = -74.0, zoom = 10) |&gt; \n  addProviderTiles(\"OpenStreetMap\") |&gt;\n  addPolygons(data = nyc_cd,\n              fillColor = ~pal_num(population_2010), \n              stroke = FALSE,\n              fillOpacity = 0.5) |&gt;\n  addLegend(data = nyc_cd, \n            values = ~population_2010,\n            pal = pal_num,\n            title = \"Population\")"
   },
   {
     "objectID": "slides/polygon_mapping.html#nyc-commmunity-district-chloropleth-bin-1",
     "href": "slides/polygon_mapping.html#nyc-commmunity-district-chloropleth-bin-1",
     "title": "Polygon Mapping in R",
     "section": "NYC Commmunity District Chloropleth: Bin",
-    "text": "NYC Commmunity District Chloropleth: Bin\n\nlibrary(RColorBrewer)\npal_bin &lt;- colorBin(palette = \"YlOrRd\", \n                        domain = nyc_cd$population_2010, n = 4)\n\nleaflet(width = \"100%\") |&gt;\n  setView(lat = 40.7, lng = -74.0, zoom = 10) |&gt; \n  addProviderTiles(\"CartoDB.Positron\") |&gt;\n  addPolygons(data = nyc_cd,\n              fillColor = ~pal_bin(population_2010), \n              stroke = FALSE,\n              fillOpacity = 0.5) |&gt;\n  addLegend(data = nyc_cd, \n            values = ~population_2010,\n            pal = pal_bin,\n            title = \"Population\")"
+    "text": "NYC Commmunity District Chloropleth: Bin\n\nlibrary(RColorBrewer)\npal_bin &lt;- colorBin(palette = \"YlOrRd\", \n                        domain = nyc_cd$population_2010, n = 4)\n\nleaflet(width = \"100%\") |&gt;\n  setView(lat = 40.7, lng = -74.0, zoom = 10) |&gt; \n  addProviderTiles(\"OpenStreetMap\") |&gt;\n  addPolygons(data = nyc_cd,\n              fillColor = ~pal_bin(population_2010), \n              stroke = FALSE,\n              fillOpacity = 0.5) |&gt;\n  addLegend(data = nyc_cd, \n            values = ~population_2010,\n            pal = pal_bin,\n            title = \"Population\")"
   },
   {
     "objectID": "slides/polygon_mapping.html#nyc-commmunity-district-chloropleth-quantile-1",
     "href": "slides/polygon_mapping.html#nyc-commmunity-district-chloropleth-quantile-1",
     "title": "Polygon Mapping in R",
     "section": "NYC Commmunity District Chloropleth: Quantile",
-    "text": "NYC Commmunity District Chloropleth: Quantile\n\nlibrary(RColorBrewer)\npal_quant &lt;- colorQuantile(palette = \"YlOrRd\", \n                        domain = nyc_cd$population_2010, n = 4)\n\nleaflet(width = \"100%\") |&gt;\n  setView(lat = 40.7, lng = -74.0, zoom = 10) |&gt; \n  addProviderTiles(\"CartoDB.Positron\") |&gt;\n  addPolygons(data = nyc_cd,\n              fillColor = ~pal_quant(population_2010), \n              stroke = FALSE,\n              fillOpacity = 0.5) |&gt;\n  addLegend(data = nyc_cd, \n            values = ~population_2010,\n            pal = pal_quant,\n            title = \"Population\")"
+    "text": "NYC Commmunity District Chloropleth: Quantile\n\nlibrary(RColorBrewer)\npal_quant &lt;- colorQuantile(palette = \"YlOrRd\", \n                        domain = nyc_cd$population_2010, n = 4)\n\nleaflet(width = \"100%\") |&gt;\n  setView(lat = 40.7, lng = -74.0, zoom = 10) |&gt; \n  addProviderTiles(\"OpenStreetMap\") |&gt;\n  addPolygons(data = nyc_cd,\n              fillColor = ~pal_quant(population_2010), \n              stroke = FALSE,\n              fillOpacity = 0.5) |&gt;\n  addLegend(data = nyc_cd, \n            values = ~population_2010,\n            pal = pal_quant,\n            title = \"Population\")"
   },
   {
     "objectID": "slides/polygon_mapping.html#mapping-polygons-with-leaflet-1",
     "href": "slides/polygon_mapping.html#mapping-polygons-with-leaflet-1",
     "title": "Polygon Mapping in R",
     "section": "Mapping Polygons with Leaflet",
-    "text": "Mapping Polygons with Leaflet\n\nlibrary(leaflet)\nnyc_cd &lt;- nyc_cd |&gt;\n  st_transform(4326)\nleaflet(width = \"100%\") |&gt;\n  setView(lat = 40.7, lng = -74.0, zoom = 10) |&gt; \n  addProviderTiles(\"CartoDB.Positron\") |&gt;\n  addPolygons(data = nyc_cd)"
+    "text": "Mapping Polygons with Leaflet\n\nlibrary(leaflet)\nnyc_cd &lt;- nyc_cd |&gt;\n  st_transform(4326)\nleaflet(width = \"100%\") |&gt;\n  setView(lat = 40.7, lng = -74.0, zoom = 10) |&gt; \n  addProviderTiles(\"OpenStreetMap\") |&gt;\n  addPolygons(data = nyc_cd)"
   },
   {
     "objectID": "slides/apis.html#api-application-programming-interface",
@@ -7404,5 +7404,12 @@
     "title": "Cleaning Data",
     "section": "",
     "text": "Mutating to reformat vectors\nWorking with NA columns\nPractice cleaning a dataset\n\n\n\n\nWarning: package 'dplyr' was built under R version 4.4.3\n\n\n── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──\n✔ dplyr     1.2.1     ✔ readr     2.1.5\n✔ forcats   1.0.0     ✔ stringr   1.6.0\n✔ ggplot2   4.0.0     ✔ tibble    3.3.0\n✔ lubridate 1.9.3     ✔ tidyr     1.3.1\n✔ purrr     1.1.0     \n── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──\n✖ dplyr::filter() masks stats::filter()\n✖ dplyr::lag()    masks stats::lag()\nℹ Use the conflicted package (&lt;http://conflicted.r-lib.org/&gt;) to force all conflicts to become errors"
+  },
+  {
+    "objectID": "slides/polygon_mapping.html#other-sffeatures",
+    "href": "slides/polygon_mapping.html#other-sffeatures",
+    "title": "Polygon Mapping in R",
+    "section": "Other sffeatures",
+    "text": "Other sffeatures\n\nCheck for intersections (st_intersects())\nSpatial joins (st_join())\nCalculate distance (st_distance())"
   }
 ]

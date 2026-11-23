@@ -22,7 +22,6 @@ execute:
 -   Mapping Geographic Boundaries
 -   Importing and Mapping Shapefiles
 -   Chloropleth Maps
--   Project 3 Assigned
 
 ------------------------------------------------------------------------
 
@@ -141,7 +140,7 @@ nyc_cd <- nyc_cd |>
   st_transform(4326)
 leaflet(width = "100%") |>
   setView(lat = 40.7, lng = -74.0, zoom = 10) |> 
-  addProviderTiles("CartoDB.Positron") |>
+  addProviderTiles("OpenStreetMap") |>
   addPolygons(data = nyc_cd)
 ```
 
@@ -158,7 +157,7 @@ nyc_cd <- nyc_cd |>
   st_transform(4326)
 leaflet(width = "100%") |>
   setView(lat = 40.7, lng = -74.0, zoom = 10) |> 
-  addProviderTiles("CartoDB.Positron") |>
+  addProviderTiles("OpenStreetMap") |>
   addPolygons(data = nyc_cd)
 ```
 
@@ -233,7 +232,7 @@ pal_num <- colorNumeric(palette = "YlOrRd",
 
 leaflet(width = "100%") |>
   setView(lat = 40.7, lng = -74.0, zoom = 10) |> 
-  addProviderTiles("CartoDB.Positron") |>
+  addProviderTiles("OpenStreetMap") |>
   addPolygons(data = nyc_cd,
               fillColor = ~pal_num(population_2010), 
               stroke = FALSE,
@@ -257,7 +256,7 @@ pal_num <- colorNumeric(palette = "YlOrRd",
 
 leaflet(width = "100%") |>
   setView(lat = 40.7, lng = -74.0, zoom = 10) |> 
-  addProviderTiles("CartoDB.Positron") |>
+  addProviderTiles("OpenStreetMap") |>
   addPolygons(data = nyc_cd,
               fillColor = ~pal_num(population_2010), 
               stroke = FALSE,
@@ -282,7 +281,7 @@ pal_bin <- colorBin(palette = "YlOrRd",
 
 leaflet(width = "100%") |>
   setView(lat = 40.7, lng = -74.0, zoom = 10) |> 
-  addProviderTiles("CartoDB.Positron") |>
+  addProviderTiles("OpenStreetMap") |>
   addPolygons(data = nyc_cd,
               fillColor = ~pal_bin(population_2010), 
               stroke = FALSE,
@@ -306,7 +305,7 @@ pal_bin <- colorBin(palette = "YlOrRd",
 
 leaflet(width = "100%") |>
   setView(lat = 40.7, lng = -74.0, zoom = 10) |> 
-  addProviderTiles("CartoDB.Positron") |>
+  addProviderTiles("OpenStreetMap") |>
   addPolygons(data = nyc_cd,
               fillColor = ~pal_bin(population_2010), 
               stroke = FALSE,
@@ -332,7 +331,7 @@ pal_quant <- colorQuantile(palette = "YlOrRd",
 
 leaflet(width = "100%") |>
   setView(lat = 40.7, lng = -74.0, zoom = 10) |> 
-  addProviderTiles("CartoDB.Positron") |>
+  addProviderTiles("OpenStreetMap") |>
   addPolygons(data = nyc_cd,
               fillColor = ~pal_quant(population_2010), 
               stroke = FALSE,
@@ -356,7 +355,7 @@ pal_quant <- colorQuantile(palette = "YlOrRd",
 
 leaflet(width = "100%") |>
   setView(lat = 40.7, lng = -74.0, zoom = 10) |> 
-  addProviderTiles("CartoDB.Positron") |>
+  addProviderTiles("OpenStreetMap") |>
   addPolygons(data = nyc_cd,
               fillColor = ~pal_quant(population_2010), 
               stroke = FALSE,
@@ -366,6 +365,15 @@ leaflet(width = "100%") |>
             pal = pal_quant,
             title = "Population")
 ```
+
+
+------------------------------------------------------------------------
+
+## Other `sf`features
+
+- Check for intersections (`st_intersects()`)
+- Spatial joins (`st_join()`)
+- Calculate distance (`st_distance()`)
 
 
 
