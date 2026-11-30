@@ -112,7 +112,7 @@ pal_numeric <- colorNumeric(palette = "YlOrRd",
                           domain = census_poverty_county$estimate)
 leaflet() %>%
   setView(lat = 42.4, lng = -70, zoom = 6) %>%
-  addProviderTiles("CartoDB.Positron") %>%
+  addProviderTiles("OpenStreetMap") %>%
   addPolygons(
     data = census_poverty_county,
     fillColor = ~pal_numeric(estimate),
@@ -140,7 +140,7 @@ pal_numeric <- colorNumeric(palette = "YlOrRd",
                           domain = census_poverty_county$percent_pov)
 leaflet() %>%
   setView(lat = 42.4, lng = -70, zoom = 6) %>%
-  addProviderTiles("CartoDB.Positron") %>%
+  addProviderTiles("OpenStreetMap") %>%
   addPolygons(
     data = census_poverty_county,
     fillColor = ~pal_numeric(percent_pov),
@@ -188,7 +188,7 @@ pal_bin <- colorBin(palette = "YlOrRd",
                     bins = 4)
 leaflet("width=90%, height=70%") %>%
   setView(lat = 42.4, lng = -70, zoom = 6) %>%
-  addProviderTiles("CartoDB.Positron") %>%
+  addProviderTiles("OpenStreetMap") %>%
   addPolygons(
     data = census_poverty_tracts,
     fillColor = ~pal_bin(percent_pov),
@@ -222,7 +222,7 @@ pal_quantile <- colorQuantile(palette = "YlOrRd",
                           n = 4)
 leaflet("width=90%, height=70%") %>%
   setView(lat = 42.4, lng = -70, zoom = 6) %>%
-  addProviderTiles("CartoDB.Positron") %>%
+  addProviderTiles("OpenStreetMap") %>%
   addPolygons(
     data = census_poverty_tracts,
     fillColor = ~pal_quantile(percent_pov),
@@ -260,7 +260,7 @@ pal_numeric <- colorNumeric(palette = "YlOrRd",
                           domain = census_poverty_tracts_middlesex$percent_pov)
 leaflet("width=90%, height=70%") %>%
   setView(lat = 42.4, lng = -70, zoom = 9) %>%
-  addProviderTiles("CartoDB.Positron") %>%
+  addProviderTiles("OpenStreetMap") %>%
   addPolygons(
     data = census_poverty_tracts_middlesex,
     fillColor = ~pal_numeric(percent_pov),
@@ -287,7 +287,7 @@ pal_numeric <- colorNumeric(palette = "YlOrRd",
                           domain = census_poverty_county$percent_pov)
 leaflet("width=90%, height=70%") %>%
   setView(lat = 42.4, lng = -70, zoom = 9) %>%
-  addProviderTiles("CartoDB.Positron") %>%
+  addProviderTiles("OpenStreetMap") %>%
   addPolygons(
     data = census_poverty_county,
     fillColor = ~pal_numeric(percent_pov),

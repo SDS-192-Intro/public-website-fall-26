@@ -36,3 +36,5 @@ vignettes/*.pdf
 /solutions
 2011.csv
 hmda_ms_2024.csv
+
+**/*.quarto_ipynb
