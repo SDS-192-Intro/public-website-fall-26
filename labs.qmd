@@ -81,7 +81,7 @@ In this lab, we will build a map that visualizes the extent of toxic emissions i
 In this lab, we will extend the analysis we did in lab 9 to consider the environmental injustices along Louisiana's Cancer Alley. We will map census data of race demographics along cancer alley to understand the disparate impact of pollution in this region. 
 
 -   [Lab 10 Instructions](labs/lab10.html)
--   [Template](https://github.com/SDS-192-Intro/public-website-fall-25/blob/main/_templates/lab10.qmd)
+-   [Template](https://github.com/SDS-192-Intro/public-website-fall-26/blob/main/_templates/lab10.qmd)
 
 
 ### Review + Working with APIs
