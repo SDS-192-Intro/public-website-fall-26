@@ -89,4 +89,4 @@ In this lab, we will extend the analysis we did in lab 9 to consider the environ
 In this lab, we will write queries to access subsets of a very large dataset on the NYC Open Data Portal. We will practice all of the standards we have learned in the course so far in visualizing and wrangling the resulting data.
 
 -   [Review Lab Instructions](labs/review.html)
--   [Template](https://github.com/SDS-192-Intro/public-website-fall-25/blob/main/_templates/review.qmd)
+-   [Template](https://github.com/SDS-192-Intro/public-website-fall-26/blob/main/_templates/review.qmd)
